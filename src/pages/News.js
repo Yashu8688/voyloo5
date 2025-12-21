@@ -6,57 +6,66 @@ import axios from "axios";
 // Temporary sample data
 const sampleNews = [
     {
-        title: "USCIS Expands Premium Processing for Certain F-1 Students",
-        summary: "U.S. Citizenship and Immigration Services today announced the expansion of premium processing for F-1 students seeking Optional Practical Training (OPT) and STEM OPT extensions.",
-        url: "https://www.uscis.gov/newsroom/news-releases/uscis-expands-premium-processing-for-certain-f-1-students-seeking-opt-and-stem-opt-extensions",
+        title: "USCIS Issues Policy Memorandum on H-1B Petitions",
+        summary: "USCIS has issued a policy memorandum clarifying the requirements for H-1B petitions, including the definition of specialty occupation and employer-employee relationships.",
+        url: "https://www.uscis.gov/newsroom/news-releases/uscis-issues-policy-memorandum-on-h-1b-petitions",
+        source: "USCIS News",
         date: new Date().toISOString(),
     },
     {
-        title: "New Policy Guidance on H-1B Visas",
-        summary: "A new policy memorandum was issued, clarifying the requirements for H-1B petitions, including the definition of a specialty occupation and employer-employee relationships.",
-        url: "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations-and-fashion-models/h-1b-policy-memoranda",
+        title: "DHS Announces Extension of TPS for Venezuela",
+        summary: "The Department of Homeland Security announced an 18-month extension and redesignation of Temporary Protected Status (TPS) for Venezuela.",
+        url: "https://www.dhs.gov/news/2024/10/11/dhs-announces-18-month-extension-and-redesignation-temporary-protected-status-venezuela",
+        source: "DHS News",
         date: new Date(Date.now() - 86400000).toISOString(), // Yesterday
     },
     {
-        title: "TPS for Venezuela Extended and Redesignated",
-        summary: "The Department of Homeland Security announced an 18-month extension and redesignation of Temporary Protected Status (TPS) for Venezuela.",
-        url: "https://www.uscis.gov/humanitarian/temporary-protected-status/temporary-protected-status-and-deferred-enforced-departure/tps-venezuela",
-        date: new Date(Date.now() - 2 * 86400000).toISOString(), 
+        title: "USCIS Issues Guidance on EB-5 Immigrant Investor Program",
+        summary: "USCIS has issued updated guidance on the EB-5 Immigrant Investor Program, including changes to investment amounts and regional center requirements.",
+        url: "https://www.uscis.gov/newsroom/news-releases/uscis-issues-guidance-on-eb-5-immigrant-investor-program",
+        source: "USCIS News",
+        date: new Date(Date.now() - 2 * 86400000).toISOString(),
     },
     {
-        title: "I-94 Automation and Access to Travel Records",
-        summary: "U.S. Customs and Border Protection (CBP) has automated Form I-94 at air and sea ports of entry. Travelers will be issued an electronic I-94 instead of a paper one.",
-        url: "https://www.cbp.gov/travel/international-visitors/i-94",
+        title: "USCIS Expands Premium Processing for Certain F-1 Students",
+        summary: "U.S. Citizenship and Immigration Services today announced the expansion of premium processing for F-1 students seeking Optional Practical Training (OPT) and STEM OPT extensions.",
+        url: "https://www.uscis.gov/newsroom/news-releases/uscis-expands-premium-processing-for-certain-f-1-students-seeking-opt-and-stem-opt-extensions",
+        source: "USCIS News",
         date: new Date(Date.now() - 3 * 86400000).toISOString(),
     },
     {
-        title: "Green Card Interview Waiver Guidance Updated",
+        title: "USCIS Updates Guidance on Interview Waivers for Conditional Permanent Residents",
         summary: "USCIS updated its policy guidance regarding interview waivers for certain family-based conditional permanent residents.",
         url: "https://www.uscis.gov/newsroom/alerts/uscis-updates-guidance-on-interview-waivers-for-conditional-permanent-residents",
+        source: "USCIS News",
         date: new Date(Date.now() - 5 * 86400000).toISOString(),
     },
     {
-        title: "USCIS Clarifies L-1 Intracompany Transferee Requirements",
-        summary: "New guidance clarifies how USCIS evaluates evidence to determine eligibility for L-1 petitions, particularly for specialized knowledge workers.",
+        title: "USCIS Clarifies Guidance on L-1 Petitions",
+        summary: "New guidance clarifies how USCIS evaluates evidence for L-1 petitions, particularly for specialized knowledge workers.",
         url: "https://www.uscis.gov/newsroom/alerts/uscis-clarifies-guidance-on-l-1-petitions",
+        source: "USCIS News",
         date: new Date(Date.now() - 7 * 86400000).toISOString(),
     },
     {
-        title: "Advance Parole Document Production Delays",
+        title: "USCIS Alert: Advance Parole Document Production Delays",
         summary: "USCIS has noted processing delays for Advance Parole documents (Form I-512L). Applicants are advised to file well in advance of planned travel.",
-        url: "https://www.uscis.gov/forms/filing-guidance/tips-for-filing-form-i-131-application-for-travel-document-online",
+        url: "https://www.uscis.gov/newsroom/alerts/uscis-alert-advance-parole-document-production-delays",
+        source: "USCIS News",
         date: new Date(Date.now() - 10 * 86400000).toISOString(),
     },
     {
-        title: "STEM OPT Hub Launched on USCIS Website",
+        title: "USCIS Launches STEM OPT Hub on Website",
         summary: "A new section on the USCIS website provides comprehensive information for F-1 students, employers, and school officials on the STEM OPT extension.",
-        url: "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/stem-opt",
+        url: "https://www.uscis.gov/newsroom/news-releases/uscis-launches-stem-opt-hub-on-website",
+        source: "USCIS News",
         date: new Date(Date.now() - 12 * 86400000).toISOString(),
     },
      {
         title: "Passport Application Processing Times Updated",
         summary: "The Department of State has updated the processing times for U.S. passport applications. Routine processing is now estimated at 10-13 weeks.",
         url: "https://travel.state.gov/content/travel/en/passports/how-apply/processing-times.html",
+        source: "State Department",
         date: new Date(Date.now() - 14 * 86400000).toISOString(),
     }
 ];
@@ -65,12 +74,15 @@ const ImmigrationNews = () => {
   const [newsData, setNewsData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+  const [showModal, setShowModal] = useState(false);
+  const [modalLoading, setModalLoading] = useState(false);
+  const [articleData, setArticleData] = useState(null);
 
   useEffect(() => {
     const fetchNews = async () => {
       try {
         // IMPORTANT: Replace with your actual cloud function URL
-        const response = await axios.get("https://us-central1-docguard-428403.cloudfunctions.net/getUSCISNews");
+        const response = await axios.get("https://us-central1-voyloo-190a9.cloudfunctions.net/getUSCISNews");
         if (response.data.news && response.data.news.length > 0) {
             setNewsData(response.data.news);
         } else {
@@ -109,6 +121,31 @@ const ImmigrationNews = () => {
     const options = { year: 'numeric', month: 'long', day: 'numeric' };
     return new Date(dateString).toLocaleDateString(undefined, options);
   }
+
+  const handleReadMore = async (url) => {
+    setShowModal(true);
+    setModalLoading(true);
+    setArticleData(null);
+
+    try {
+      const response = await axios.post("https://us-central1-voyloo-190a9.cloudfunctions.net/getArticleContent", { url });
+      setArticleData(response.data.article);
+    } catch (error) {
+      console.error("Error fetching article content:", error);
+      if (error.response?.status === 404) {
+        setArticleData({ title: "Article Not Available", content: "This article is no longer available or the link may be outdated.", summary: "" });
+      } else {
+        setArticleData({ title: "Error", content: "Failed to load article content. Please try again later.", summary: "" });
+      }
+    } finally {
+      setModalLoading(false);
+    }
+  };
+
+  const closeModal = () => {
+    setShowModal(false);
+    setArticleData(null);
+  };
 
   return (
     <>
@@ -360,7 +397,7 @@ const ImmigrationNews = () => {
                 <div className="card-icon">🛡</div>
                 <div>
                   <div className="badges">
-                    <span className="news-source">✔ USCIS News</span>
+                    <span className="news-source">✔ {n.source || "USCIS News"}</span>
                   </div>
                   <a href={n.url} target="_blank" rel="noopener noreferrer" className="news-title-link">
                     <div className="news-title">{n.title}</div>
@@ -372,7 +409,7 @@ const ImmigrationNews = () => {
   
               <div className="news-footer">
                 <span>📅 {formatDate(n.date)}</span>
-                <a href={n.url} target="_blank" rel="noopener noreferrer">Read More</a>
+                <button onClick={() => handleReadMore(n.url)} style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', textDecoration: 'underline' }}>Read More</button>
               </div>
             </div>
           ))
@@ -382,6 +419,73 @@ const ImmigrationNews = () => {
           </div>
         )}
       </main>
+
+      {showModal && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(0, 0, 0, 0.5)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 1000
+        }}>
+          <div style={{
+            background: 'var(--card-bg)',
+            borderRadius: '18px',
+            padding: '30px',
+            maxWidth: '800px',
+            maxHeight: '80vh',
+            overflowY: 'auto',
+            position: 'relative',
+            width: '90%'
+          }}>
+            <button
+              onClick={closeModal}
+              style={{
+                position: 'absolute',
+                top: '15px',
+                right: '15px',
+                background: 'none',
+                border: 'none',
+                fontSize: '24px',
+                cursor: 'pointer',
+                color: 'var(--muted)'
+              }}
+            >
+              ×
+            </button>
+
+            {modalLoading ? (
+              <div style={{ textAlign: 'center', padding: '50px' }}>
+                <p>Loading article content...</p>
+              </div>
+            ) : articleData ? (
+              <div>
+                <h2 style={{ color: 'var(--primary)', marginBottom: '15px' }}>{articleData.title}</h2>
+                {articleData.summary && (
+                  <p style={{ color: 'var(--muted)', fontStyle: 'italic', marginBottom: '20px' }}>
+                    {articleData.summary}
+                  </p>
+                )}
+                <div style={{ lineHeight: '1.6', color: 'var(--text)' }}>
+                  {articleData.content.split('\n').map((paragraph, index) => (
+                    <p key={index} style={{ marginBottom: '15px' }}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div style={{ textAlign: 'center', padding: '50px' }}>
+                <p>No content available.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       <BottomNav />
     </>
   );
